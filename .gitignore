@@ -1,0 +1,12 @@
+*.exe
+*.o
+*.obj
+*.out
+flights_sample.csv
+.vscode/
+.vs/
+*.log
+*.swp
+*~
+.DS_Store
+Thumbs.db

@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Airline Ticket Price Optimizer - DAA Project</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  </head>
+  <body>
+    <!-- Header -->
+    <header class="header">
+      <div class="container">
+        <div class="header-content">
+          <div class="logo">
+            <svg width="40" height="40" viewBox="0 0 40 40" fill="none">
+              <path
+                d="M20 5L35 15V25L20 35L5 25V15L20 5Z"
+                fill="#4F46E5"
+                stroke="#4F46E5"
+                stroke-width="2"
+              />
+              <path d="M20 15L28 20L20 25L12 20L20 15Z" fill="white" />
+            </svg>
+            <h1>Airline Ticket Price Optimizer</h1>
+          </div>
+          <nav class="nav">
+            <a href="#home" class="nav-link active">Home</a>
+            <a href="#features" class="nav-link">Features</a>
+            <a href="#algorithms" class="nav-link">Algorithms</a>
+            <a href="#about" class="nav-link">About</a>
+          </nav>
+        </div>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h2 class="hero-title">
+            Find the Best Flight Deals with AI-Powered Algorithms
+          </h2>
+          <p class="hero-subtitle">
+            Using Divide & Conquer, Dynamic Programming, and Greedy Algorithms
+            to optimize your travel costs
+          </p>
+          <div class="hero-badges">
+            <span class="badge">Divide & Conquer</span>
+            <span class="badge">Dynamic Programming</span>
+            <span class="badge">Greedy Algorithm</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Content -->
+    <main class="main-content">
+      <div class="container">
+        <!-- Tabs -->
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="trend">
+            <span class="tab-icon">📊</span>
+            Price Trend Analysis
+          </button>
+          <button class="tab-btn" data-tab="greedy">
+            <span class="tab-icon">⚡</span>
+            Cheapest Flight
+          </button>
+          <button class="tab-btn" data-tab="multicity">
+            <span class="tab-icon">🗺️</span>
+            Multi-City Route
+          </button>
+          <button class="tab-btn" data-tab="complexity">
+            <span class="tab-icon">🧮</span>
+            Complexity Analysis
+          </button>
+        </div>
+
+        <!-- Tab Content: Price Trend Analysis -->
+        <div id="trend" class="tab-content active">
+          <div class="card">
+            <div class="card-header">
+              <h3>📊 Price Trend Analysis (Divide & Conquer)</h3>
+              <p>
+                Analyze historical flight prices to find the best booking date
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="trend-source">Source City</label>
+                  <select id="trend-source" class="form-control">
+                    <option value="">Select City</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="trend-destination">Destination City</label>
+                  <select id="trend-destination" class="form-control">
+                    <option value="">Select City</option>
+                  </select>
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="analyzeTrend()">
+                Analyze Price Trend
+              </button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="trend-results" class="results-section hidden">
+            <div class="card">
+              <div class="card-header">
+                <h3>Analysis Results</h3>
+              </div>
+              <div class="card-body">
+                <div class="result-grid">
+                  <div class="result-item">
+                    <span class="result-label">Cheapest Price</span>
+                    <span class="result-value" id="trend-price">₹0</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="result-label">Best Date</span>
+                    <span class="result-value" id="trend-date">-</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="result-label">Airline</span>
+                    <span class="result-value" id="trend-airline">-</span>
+                  </div>
+                  <div class="result-item">
+                    <span class="result-label">Duration</span>
+                    <span class="result-value" id="trend-duration">-</span>
+                  </div>
+                </div>
+                <div class="chart-container">
+                  <canvas id="trendChart"></canvas>
+                </div>
+                <div class="complexity-info">
+                  <strong>Algorithm:</strong> Divide & Conquer<br />
+                  <strong>Time Complexity:</strong> O(n log n)<br />
+                  <strong>Space Complexity:</strong> O(log n)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content: Greedy -->
+        <div id="greedy" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3>⚡ Greedy Cheapest Flight Selection</h3>
+              <p>
+                Find the cheapest flight for a specific date using greedy
+                algorithm
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="greedy-source">Source City</label>
+                  <select id="greedy-source" class="form-control">
+                    <option value="">Select City</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="greedy-destination">Destination City</label>
+                  <select id="greedy-destination" class="form-control">
+                    <option value="">Select City</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="greedy-date">Travel Date</label>
+                  <input
+                    type="date"
+                    id="greedy-date"
+                    class="form-control"
+                    min="2025-11-01"
+                    max="2025-11-14"
+                  />
+                </div>
+              </div>
+              <button class="btn btn-primary" onclick="findCheapestFlight()">
+                Find Cheapest Flight
+              </button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="greedy-results" class="results-section hidden">
+            <div class="card">
+              <div class="card-header">
+                <h3>Best Flight Selection</h3>
+              </div>
+              <div class="card-body">
+                <div class="flight-card">
+                  <div class="flight-header">
+                    <span class="flight-id" id="greedy-flight-id">-</span>
+                    <span class="flight-airline" id="greedy-flight-airline"
+                      >-</span
+                    >
+                  </div>
+                  <div class="flight-route">
+                    <div class="flight-city">
+                      <span class="city-name" id="greedy-src">-</span>
+                      <span class="city-label">Departure</span>
+                    </div>
+                    <div class="flight-arrow">✈️</div>
+                    <div class="flight-city">
+                      <span class="city-name" id="greedy-dst">-</span>
+                      <span class="city-label">Arrival</span>
+                    </div>
+                  </div>
+                  <div class="flight-details">
+                    <div class="detail-item">
+                      <span class="detail-label">Date</span>
+                      <span class="detail-value" id="greedy-flight-date"
+                        >-</span
+                      >
+                    </div>
+                    <div class="detail-item">
+                      <span class="detail-label">Duration</span>
+                      <span class="detail-value" id="greedy-flight-duration"
+                        >-</span
+                      >
+                    </div>
+                    <div class="detail-item highlight">
+                      <span class="detail-label">Price</span>
+                      <span class="detail-value price" id="greedy-flight-price"
+                        >₹0</span
+                      >
+                    </div>
+                  </div>
+                </div>
+                <div class="complexity-info">
+                  <strong>Algorithm:</strong> Greedy Selection<br />
+                  <strong>Time Complexity:</strong> O(n log n)<br />
+                  <strong>Space Complexity:</strong> O(1)
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content: Multi-City -->
+        <div id="multicity" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3>🗺️ Multi-City Route Optimizer (Dynamic Programming)</h3>
+              <p>
+                Find the cheapest route to visit multiple cities using TSP
+                algorithm
+              </p>
+            </div>
+            <div class="card-body">
+              <div class="form-group">
+                <label for="city-count">Number of Cities (2-8)</label>
+                <input
+                  type="number"
+                  id="city-count"
+                  class="form-control"
+                  min="2"
+                  max="8"
+                  value="3"
+                  onchange="updateCityInputs()"
+                />
+              </div>
+              <div id="city-inputs" class="form-grid">
+                <!-- Dynamic city inputs will be added here -->
+              </div>
+              <button class="btn btn-primary" onclick="optimizeMultiCity()">
+                Optimize Multi-City Route
+              </button>
+            </div>
+          </div>
+
+          <!-- Results -->
+          <div id="multicity-results" class="results-section hidden">
+            <div class="card">
+              <div class="card-header">
+                <h3>Optimized Route</h3>
+              </div>
+              <div class="card-body">
+                <div class="route-summary">
+                  <div class="route-cost">
+                    <span class="cost-label">Total Cost</span>
+                    <span class="cost-value" id="multicity-cost">₹0</span>
+                  </div>
+                  <div class="route-cities">
+                    <span class="cities-label">Cities Visited</span>
+                    <span class="cities-value" id="multicity-count">0</span>
+                  </div>
+                </div>
+                <div class="route-path" id="multicity-path">
+                  <!-- Route visualization will be added here -->
+                </div>
+                <div class="complexity-info">
+                  <strong>Algorithm:</strong> Dynamic Programming (Bitmask
+                  TSP)<br />
+                  <strong>Time Complexity:</strong>
+                  <span id="multicity-time-complexity">O(2^n × n²)</span><br />
+                  <strong>Space Complexity:</strong>
+                  <span id="multicity-space-complexity">O(2^n × n)</span><br />
+                  <strong>States Explored:</strong>
+                  <span id="multicity-states">-</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tab Content: Complexity Analysis -->
+        <div id="complexity" class="tab-content">
+          <div class="card">
+            <div class="card-header">
+              <h3>🧮 Algorithm Complexity Analysis</h3>
+              <p>Comparison of time and space complexities</p>
+            </div>
+            <div class="card-body">
+              <div class="complexity-table">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Algorithm</th>
+                      <th>Technique</th>
+                      <th>Time Complexity</th>
+                      <th>Space Complexity</th>
+                      <th>Use Case</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Divide & Conquer</strong></td>
+                      <td>Recursive trend detection</td>
+                      <td><code>O(n log n)</code></td>
+                      <td><code>O(log n)</code></td>
+                      <td>Price trend analysis</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Dynamic Programming</strong></td>
+                      <td>Bitmask TSP</td>
+                      <td>
+                        <code>O(2<sup>n</sup> × n²)</code>
+                      </td>
+                      <td>
+                        <code>O(2<sup>n</sup> × n)</code>
+                      </td>
+                      <td>Multi-city optimization</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Greedy Algorithm</strong></td>
+                      <td>Cheapest selection</td>
+                      <td><code>O(n log n)</code></td>
+                      <td><code>O(1)</code></td>
+                      <td>Single flight booking</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+
+              <div class="complexity-visualization">
+                <h4>Growth Rate Comparison</h4>
+                <canvas id="complexityChart"></canvas>
+              </div>
+
+              <div class="algorithm-cards">
+                <div class="algo-card">
+                  <h4>📊 Divide & Conquer</h4>
+                  <p><strong>How it works:</strong></p>
+                  <ul>
+                    <li>Divides price data into smaller segments</li>
+                    <li>Recursively finds minimum in each segment</li>
+                    <li>Combines results to identify cheapest date</li>
+                  </ul>
+                  <p>
+                    <strong>Best for:</strong> Analyzing price trends over time
+                  </p>
+                </div>
+
+                <div class="algo-card">
+                  <h4>🗺️ Dynamic Programming</h4>
+                  <p><strong>How it works:</strong></p>
+                  <ul>
+                    <li>Uses bitmask to represent visited cities</li>
+                    <li>
+                      DP[mask][city] = min cost to reach city with visited set
+                    </li>
+                    <li>Solves Travelling Salesman Problem variant</li>
+                  </ul>
+                  <p>
+                    <strong>Best for:</strong> Multi-city route optimization
+                  </p>
+                </div>
+
+                <div class="algo-card">
+                  <h4>⚡ Greedy Algorithm</h4>
+                  <p><strong>How it works:</strong></p>
+                  <ul>
+                    <li>Sorts available flights by price</li>
+                    <li>Selects cheapest option at each step</li>
+                    <li>Makes locally optimal choices</li>
+                  </ul>
+                  <p><strong>Best for:</strong> Quick single-leg booking</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-section">
+            <h4>About Project</h4>
+            <p>
+              Design and Analysis of Algorithms (DAA) project demonstrating
+              three algorithmic paradigms for airline ticket optimization.
+            </p>
+          </div>
+          <div class="footer-section">
+            <h4>Algorithms Used</h4>
+            <ul>
+              <li>Divide & Conquer</li>
+              <li>Dynamic Programming</li>
+              <li>Greedy Algorithm</li>
+            </ul>
+          </div>
+          <div class="footer-section">
+            <h4>Technologies</h4>
+            <ul>
+              <li>C++ (Backend)</li>
+              <li>HTML/CSS/JavaScript (Frontend)</li>
+              <li>Chart.js (Visualization)</li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <p>&copy; 2025 Airline Ticket Price Optimizer - DAA Project</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>
